@@ -1,9 +1,14 @@
+import { useContext } from "react"
+import { ThemeContext } from "./ThemeContext"
+
 export function Searchbar(props: { query: string, setQuery: (query: string) => void, onSearch: () => void }) {
   const { query, setQuery, onSearch } = props
+  
+  const theme = useContext(ThemeContext)
 
   return (
     <div className="flex justify-center">
-      <div className="flex border rounded-2xl w-full mb-4 max-w-3xl">
+      <div className={`flex border rounded-2xl w-full mb-4 max-w-3xl ${theme === 'dark' ? 'text-white border-white':''}`}>
         <input
           type="text"
           placeholder="Search by country name"
